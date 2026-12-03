@@ -1,7 +1,7 @@
 <?php
 require_once 'conexao.php';
 
-$ADMIN_EMAIL = 'tsebastiao064@gmail.com'; // ADMIN
+$ADMIN_EMAIL = 'admin@gmail.com'; // ADMIN
 $dados = json_decode(file_get_contents('php://input'), true);
 
 if (strtolower($dados['admin_email'] ?? '') !== strtolower($ADMIN_EMAIL)) {
