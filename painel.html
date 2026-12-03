@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEXORA OS — Painel</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-brand">
+      <h2>NEXORA <span>OS</span></h2>
+      <span id="badge-perfil" class="badge-cliente">Carregando...</span>
+    </div>
+
+    <div class="topbar-actions">
+      <span id="user-email" class="user-email"></span>
+      <button type="button" id="btn-sair" class="btn-danger-sm">Sair</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Formulário exclusivo do Admin -->
+    <section id="sec-cadastro" class="card" style="display: none;">
+      <h3>Nova Ordem de Serviço</h3>
+      <form id="form-os" class="grid-form">
+        <div class="input-group">
+          <label for="cliente">Nome do Cliente</label>
+          <input type="text" id="cliente" placeholder="Ex: João Silva" required>
+        </div>
+
+        <div class="input-group">
+          <label for="email_cliente">E-mail do Cliente (Gmail)</label>
+          <input type="email" id="email_cliente" placeholder="cliente@gmail.com" required>
+        </div>
+
+        <div class="input-group">
+          <label for="equipamento">Equipamento</label>
+          <input type="text" id="equipamento" placeholder="Ex: Notebook Dell i5 / PC Xeon" required>
+        </div>
+
+        <div class="input-group">
+          <label for="valor">Valor (R$)</label>
+          <input type="number" id="valor" step="0.01" placeholder="120.00" required>
+        </div>
+
+        <div class="input-group full-width">
+          <label for="servico">Defeito / Serviço Realizado</label>
+          <input type="text" id="servico" placeholder="Ex: Formatação Windows 10 LTSC + limpeza interna" required>
+        </div>
+
+        <div class="input-group">
+          <label for="status">Status</label>
+          <select id="status">
+            <option value="Aguardando na fila">Aguardando na fila</option>
+            <option value="Na bancada">Na bancada</option>
+            <option value="Aguardando peça">Aguardando peça</option>
+            <option value="Pronto">Pronto</option>
+          </select>
+        </div>
+
+        <div class="input-group btn-align">
+          <button type="submit" class="btn-primary">Salvar OS</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Listagem e Filtro -->
+    <section class="card">
+      <div class="list-header">
+        <h3 id="titulo-lista">Ordens de Serviço</h3>
+        <input type="text" id="busca" class="search-input" placeholder="Buscar por cliente ou equipamento...">
+      </div>
+
+      <div class="filter-bar">
+        <button type="button" class="filter-chip active" onclick="selecionarStatus('Todos', this)">Todos</button>
+        <button type="button" class="filter-chip" onclick="selecionarStatus('Aguardando na fila', this)">Aguardando na fila</button>
+        <button type="button" class="filter-chip" onclick="selecionarStatus('Na bancada', this)">Na bancada</button>
+        <button type="button" class="filter-chip" onclick="selecionarStatus('Aguardando peça', this)">Aguardando peça</button>
+        <button type="button" class="filter-chip" onclick="selecionarStatus('Pronto', this)">Pronto</button>
+      </div>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Cliente</th>
+              <th>Equipamento</th>
+              <th>Serviço</th>
+              <th>Valor</th>
+              <th>Status</th>
+              <th id="th-acoes" style="display: none;">Ações</th>
+            </tr>
+          </thead>
+          <tbody id="tabela-os"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
