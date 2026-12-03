@@ -8,13 +8,13 @@ import {
 } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
 
 const firebaseConfig = {
-    apiKey: "AIzaSyAUOZfSmGbckKVQuQsiuWzpyNPh3pDY1S4",
-    authDomain: "nexora-os-162cf.firebaseapp.com",
-    projectId: "nexora-os-162cf",
-    storageBucket: "nexora-os-162cf.firebasestorage.app",
-    messagingSenderId: "134308142682",
-    appId: "1:134308142682:web:08e03f9bd968dcc1c9c263",
-    measurementId: "G-XL4LK7P0J3"
+    apiKey: "SUA_API_KEY_AQUI",
+    authDomain: "seu-projeto.firebaseapp.com",
+    projectId: "seu-projeto",
+    storageBucket: "seu-projeto.firebasestorage.app",
+    messagingSenderId: "000000000000",
+    appId: "1:000000000000:web:0000000000000000000000",
+    measurementId: "G-XXXXXXXXXX"
 };
 
 
