@@ -1,7 +1,7 @@
 <?php
 require_once 'conexao.php';
 
-$ADMIN_EMAIL = 'tsebastiao064@gmail.com'; // ADMIN
+$ADMIN_EMAIL = 'admin@gmail.com'; // ADMIN
 $email = trim($_GET['email'] ?? '');
 
 if (empty($email)) {
