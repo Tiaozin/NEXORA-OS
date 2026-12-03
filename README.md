@@ -51,19 +51,49 @@ A ideia é simples: o técnico entra com a conta de administrador para lançar s
 ```text
 NEXORA-OS/
 ├── api/
-│   ├── .htaccess        # Bloqueia acesso externo ao banco.sqlite
-│   ├── conexao.php      # Conexão PDO com SQLite e auto-criação da tabela
-│   ├── listar.php       # Retorna todas as OS (admin) ou filtra por e-mail (cliente)
-│   ├── salvar.php       # Cadastra nova OS ou avança o status de uma existente
-│   └── excluir.php      # Remove uma OS pelo ID
+│   ├── .htaccess          # Bloqueia acesso externo ao banco.sqlite
+│   ├── conexao.php        # Conexão PDO com SQLite e auto-criação da tabela
+│   ├── listar.php         # Retorna todas as OS (admin) ou filtra por e-mail (cliente)
+│   ├── salvar.php         # Cadastra nova OS ou avança o status de uma existente
+│   └── excluir.php        # Remove uma OS pelo ID
 ├── css/
-│   └── style.css        # Tema escuro, badges de status e responsividade
+│   └── style.css          # Tema escuro, badges de status e responsividade
 ├── img/
-│   ├── login.png        # Print da tela de autenticação
-│   ├── painel-admin.png # Print da visão do administrador
+│   ├── login.png          # Print da tela de autenticação
+│   ├── painel-admin.png   # Print da visão do administrador
 │   └── painel-cliente.png # Print da visão do cliente
 ├── js/
-│   ├── firebase.js      # Inicialização do Firebase e exportação do Auth
-│   └── app.js           # Controle de sessão, renderização da tabela e filtros
-├── index.html           # Tela de login com Google
-└── painel.html          # Painel principal (Admin e Cliente)
+│   ├── firebase.js        # Inicialização do Firebase e exportação do Auth
+│   └── app.js             # Controle de sessão, renderização da tabela e filtros
+├── index.html             # Tela de login com Google
+└── painel.html            # Painel principal (Admin e Cliente)
+```
+
+---
+
+## Como Testar Localmente (XAMPP)
+
+1. **Instale o XAMPP:** Baixe e instale o [XAMPP](https://www.apachefriends.org/) (apenas os módulos **Apache** e **PHP** são necessários, não precisa iniciar o MySQL).
+2. **Coloque o projeto na pasta pública:** Clone ou extraia a pasta `NEXORA-OS` dentro de `C:\xampp\htdocs\`:
+   ```bash
+   cd C:\xampp\htdocs
+   git clone https://github.com/Tiaozin/NEXORA-OS.git
+   ```
+3. **Ative o driver do SQLite no PHP:**
+   - Abra o **XAMPP Control Panel**.
+   - Na linha do **Apache**, clique em **Config** > **PHP (`php.ini`)**.
+   - Procure (`Ctrl + F`) por `pdo_sqlite` e remova o ponto e vírgula (`;`) do início da linha para deixá-la assim:
+     ```ini
+     extension=pdo_sqlite
+     ```
+   - Salve o arquivo e clique em **Start** no **Apache** (ou reinicie caso já esteja rodando).
+4. **Configure o Firebase e o Admin:**
+   - No [Firebase Console](https://console.firebase.google.com/), crie um projeto, ative o login com **Google** em *Authentication* (o domínio `localhost` já vem autorizado por padrão) e cole seu `firebaseConfig` em `js/firebase.js`.
+   - Coloque o seu Gmail na variável `$ADMIN_EMAIL` dentro dos arquivos `api/listar.php`, `api/salvar.php` e `api/excluir.php`.
+5. **Acesse no navegador:** Abra `http://localhost/NEXORA-OS/` — na primeira requisição, o arquivo `api/banco.sqlite` será gerado automaticamente.
+
+---
+
+## Autor
+
+Feito por **Sebastião Marcos ([Tiaozin](https://github.com/Tiaozin))** — Sistemas de Informação (IFMG — Campus São João Evangelista).
