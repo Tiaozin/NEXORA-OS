@@ -13,6 +13,19 @@ A ideia é simples: o técnico entra com a conta de administrador para lançar s
 
 ---
 
+## Capturas de Tela
+
+### Tela de Acesso (Login com Google)
+![Tela de Login](img/login.png)
+
+### Painéis por Perfil
+
+| Visão do Técnico (Admin) | Visão do Cliente |
+| :---: | :---: |
+| ![Painel Admin](img/painel-admin.png) | ![Painel Cliente](img/painel-cliente.png) |
+
+---
+
 ## Como funciona na prática
 
 1. **Login sem senha:** O usuário clica em *Entrar com Google* e autentica via Firebase Authentication (`GoogleAuthProvider`).
@@ -45,6 +58,10 @@ NEXORA-OS/
 │   └── excluir.php      # Remove uma OS pelo ID
 ├── css/
 │   └── style.css        # Tema escuro, badges de status e responsividade
+├── img/
+│   ├── login.png        # Print da tela de autenticação
+│   ├── painel-admin.png # Print da visão do administrador
+│   └── painel-cliente.png # Print da visão do cliente
 ├── js/
 │   ├── firebase.js      # Inicialização do Firebase e exportação do Auth
 │   └── app.js           # Controle de sessão, renderização da tabela e filtros
