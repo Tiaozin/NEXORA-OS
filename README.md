@@ -96,4 +96,20 @@ NEXORA-OS/
 
 ## Autor
 
-Feito por **Sebastião Marcos ([Tiaozin](https://github.com/Tiaozin))** — Sistemas de Informação (IFMG — Campus São João Evangelista).
+<table>
+  <tr>
+    <td align="center">
+      <a href="https://github.com/Tiaozin">
+        <img src="https://github.com/Tiaozin.png" width="85px;" alt="Sebastião Marcos"/><br />
+        <sub><b>@Tiaozin</b></sub>
+      </a>
+    </td>
+    <td>
+      <strong>Sebastião Marcos</strong><br />
+      Sistemas de Informação — IFMG • Campus São João Evangelista<br /><br />
+      <a href="https://github.com/Tiaozin">
+        <img src="https://img.shields.io/badge/GitHub-Tiaozin-181717?style=flat-square&logo=github&logoColor=white" alt="GitHub">
+      </a>
+    </td>
+  </tr>
+</table>
